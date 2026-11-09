@@ -1,0 +1,4 @@
+inquiry_id,inquiry_time,channel,country,product,first_reply_time,quote_date,sample_date,order_date,lost_reason
+Q001,2026-08-03 09:12,国际站,Germany,GN pan,2026-08-03 09:40,2026-08-04,2026-08-12,2026-09-02,
+Q002,2026-08-03 22:05,官网,USA,GN pan,2026-08-04 15:30,2026-08-06,,,价格
+Q003,2026-08-05 11:20,LinkedIn,Poland,Food container,2026-08-05 11:35,2026-08-05,2026-08-15,,样品后无回复

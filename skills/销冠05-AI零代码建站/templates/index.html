@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{PAGE_TITLE}}</title>
+<meta name="description" content="{{META_DESCRIPTION}}">
+<link rel="icon" href="images/logo.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"{{COMPANY}}","url":"{{SITE_URL}}","email":"{{EMAIL}}","logo":"{{SITE_URL}}/images/logo.png"}
+</script>
+<style>
+:root{--brand:{{BRAND_COLOR}};--ink:#1d2329;--muted:#5b6670;--bg:#ffffff;--soft:#f4f6f8;--line:#e3e7eb}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:#fff;z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+.nav img{height:36px}
+.nav ul{display:flex;gap:28px;list-style:none;font-weight:500}
+.nav ul a:hover{color:var(--brand)}
+.btn{display:inline-block;background:var(--brand);color:#fff;padding:12px 22px;border-radius:6px;font-weight:600}
+.hero{padding:88px 0 72px;background:var(--soft)}
+.hero h1{font-size:40px;line-height:1.2;max-width:760px}
+.hero p{font-size:18px;color:var(--muted);margin:18px 0 28px;max-width:640px}
+section{padding:64px 0}
+h2{font-size:28px;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+.card{border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--soft)}
+.card div{padding:16px}
+.card h3{font-size:18px;margin-bottom:6px}
+.card p{color:var(--muted);font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:20px;text-align:center}
+.stats b{display:block;font-size:32px;color:var(--brand)}
+.stats span{color:var(--muted)}
+form{display:grid;gap:14px;max-width:640px}
+input,textarea,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:6px;font:inherit}
+.note{font-size:13px;color:var(--muted)}
+footer{background:var(--ink);color:#c9d1d9;padding:40px 0;font-size:14px}
+.wa{position:fixed;right:20px;bottom:20px;background:#25D366;color:#fff;border-radius:50px;padding:12px 18px;font-weight:600;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+@media(max-width:720px){.nav ul{display:none}.hero h1{font-size:30px}.hero{padding:56px 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a href="index.html"><img src="images/logo.png" alt="{{COMPANY}} logo"></a>
+  <ul><li><a href="index.html">Home</a></li><li><a href="products.html">Products</a></li><li><a href="about.html">About</a></li><li><a href="contact.html">Contact</a></li></ul>
+  <a class="btn" href="contact.html">Get a Quote</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <h1>{{HEADLINE}}</h1>
+  <p>{{SUBHEADLINE}}</p>
+  <a class="btn" href="contact.html">{{CTA_TEXT}}</a>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Product Categories</h2>
+  <div class="grid">
+    <!-- 每个产品分类复制一个 card -->
+    <a class="card" href="products.html#{{CAT1_ID}}"><img src="images/{{CAT1_IMG}}" alt="{{CAT1_NAME}}"><div><h3>{{CAT1_NAME}}</h3><p>{{CAT1_DESC}}</p></div></a>
+    <a class="card" href="products.html#{{CAT2_ID}}"><img src="images/{{CAT2_IMG}}" alt="{{CAT2_NAME}}"><div><h3>{{CAT2_NAME}}</h3><p>{{CAT2_DESC}}</p></div></a>
+    <a class="card" href="products.html#{{CAT3_ID}}"><img src="images/{{CAT3_IMG}}" alt="{{CAT3_NAME}}"><div><h3>{{CAT3_NAME}}</h3><p>{{CAT3_DESC}}</p></div></a>
+  </div>
+</div></section>
+
+<section style="background:var(--soft)"><div class="wrap">
+  <h2>Why Buyers Work With Us</h2>
+  <div class="stats">
+    <div><b>{{STAT1_NUM}}</b><span>{{STAT1_LABEL}}</span></div>
+    <div><b>{{STAT2_NUM}}</b><span>{{STAT2_LABEL}}</span></div>
+    <div><b>{{STAT3_NUM}}</b><span>{{STAT3_LABEL}}</span></div>
+    <div><b>{{STAT4_NUM}}</b><span>{{STAT4_LABEL}}</span></div>
+  </div>
+</div></section>
+
+<section id="quote"><div class="wrap">
+  <h2>Request a Quote</h2>
+  <form action="{{FORM_ENDPOINT}}" method="POST">
+    <input name="name" placeholder="Your name" required>
+    <input name="email" type="email" placeholder="Business email" required>
+    <input name="company" placeholder="Company / Country">
+    <select name="product"><option value="">Product of interest</option><option>{{CAT1_NAME}}</option><option>{{CAT2_NAME}}</option><option>{{CAT3_NAME}}</option></select>
+    <textarea name="message" rows="5" placeholder="Specs, quantity, destination port"></textarea>
+    <input type="hidden" name="_subject" value="New inquiry from website">
+    <button class="btn" type="submit">Send Inquiry</button>
+    <p class="note">We use your details only to reply to this inquiry.</p>
+  </form>
+</div></section>
+
+<footer><div class="wrap">
+  <p><b>{{COMPANY}}</b> · {{ADDRESS}}</p>
+  <p>Email: <a href="mailto:{{EMAIL}}">{{EMAIL}}</a> · WhatsApp: {{WHATSAPP_DISPLAY}}</p>
+  <p>© <span id="y"></span> {{COMPANY}}</p>
+</div></footer>
+
+<a class="wa" href="https://wa.me/{{WHATSAPP_NUMBER}}?text={{WHATSAPP_TEXT_URLENCODED}}" target="_blank" rel="noopener">WhatsApp</a>
+<script>document.getElementById("y").textContent=new Date().getFullYear()</script>
+</body>
+</html>
